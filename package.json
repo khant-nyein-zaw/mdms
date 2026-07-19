@@ -32,7 +32,8 @@
     "drizzle-orm": "^0.45.2",
     "pg": "^8.11.5",
     "dotenv": "^16.4.5",
-    "@mdms/shared": "workspace:*"
+    "@mdms/shared": "workspace:*",
+    "@mdms/db": "workspace:*"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
@@ -80,7 +81,8 @@
     "coverageDirectory": "./coverage",
     "testEnvironment": "node",
     "roots": [
-      "<rootDir>/apps/"
+      "<rootDir>/apps/",
+      "<rootDir>/packages/"
     ]
   }
 }
