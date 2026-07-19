@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/mdms/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/mdms/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/mdms",
+  "projects": {
+    "api-gateway": {
+      "type": "application",
+      "root": "apps/api-gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+      }
+    },
+    "delivery-tracking-service": {
+      "type": "application",
+      "root": "apps/delivery-tracking-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/delivery-tracking-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/delivery-tracking-service/tsconfig.app.json"
+      }
+    },
+    "ingestion-service": {
+      "type": "application",
+      "root": "apps/ingestion-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/ingestion-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/ingestion-service/tsconfig.app.json"
+      }
+    },
+    "mdms": {
+      "type": "application",
+      "root": "apps/mdms",
+      "entryFile": "main",
+      "sourceRoot": "apps/mdms/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mdms/tsconfig.app.json"
+      }
+    },
+    "notification-service": {
+      "type": "application",
+      "root": "apps/notification-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/notification-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/notification-service/tsconfig.app.json"
+      }
+    },
+    "public-tracking-service": {
+      "type": "application",
+      "root": "apps/public-tracking-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/public-tracking-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/public-tracking-service/tsconfig.app.json"
+      }
+    }
+  }
+}
