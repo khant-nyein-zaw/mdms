@@ -13,7 +13,7 @@ pnpm monorepo (`pnpm-workspace.yaml`): NestJS services in `apps/*`, shared libra
 ```bash
 pnpm install
 cp .env.example .env
-docker compose up -d
+docker compose up -d --wait   # wait until Postgres is healthy before migrate
 pnpm build:packages
 pnpm db:migrate
 ```
