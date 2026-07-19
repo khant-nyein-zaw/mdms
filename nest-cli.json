@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "apps/mdms/src",
+  "sourceRoot": "apps/api-gateway/src",
   "compilerOptions": {
     "deleteOutDir": true,
     "webpack": true,
-    "tsConfigPath": "apps/mdms/tsconfig.app.json"
+    "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
   },
   "monorepo": true,
-  "root": "apps/mdms",
+  "root": "apps/api-gateway",
   "projects": {
     "api-gateway": {
       "type": "application",
@@ -35,15 +35,6 @@
       "sourceRoot": "apps/ingestion-service/src",
       "compilerOptions": {
         "tsConfigPath": "apps/ingestion-service/tsconfig.app.json"
-      }
-    },
-    "mdms": {
-      "type": "application",
-      "root": "apps/mdms",
-      "entryFile": "main",
-      "sourceRoot": "apps/mdms/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/mdms/tsconfig.app.json"
       }
     },
     "notification-service": {
