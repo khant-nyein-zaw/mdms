@@ -21,6 +21,11 @@
       "node",
       "jest"
     ],
-    "paths": {}
+    "paths": {
+      "@mdms/shared": ["packages/shared/src"],
+      "@mdms/shared/*": ["packages/shared/src/*"],
+      "@mdms/db": ["packages/db/src"],
+      "@mdms/db/*": ["packages/db/src/*"]
+    }
   }
 }

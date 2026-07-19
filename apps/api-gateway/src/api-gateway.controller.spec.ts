@@ -15,8 +15,10 @@ describe('ApiGatewayController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(apiGatewayController.getHello()).toBe('Hello World!');
+    it('should return gateway hello with bootstrap status', () => {
+      expect(apiGatewayController.getHello()).toBe(
+        'MDMS API Gateway (MANIFESTED)',
+      );
     });
   });
 });
