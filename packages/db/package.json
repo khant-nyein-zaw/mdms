@@ -12,16 +12,20 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "clean": "rm -rf dist tsconfig.tsbuildinfo"
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "seed": "tsx --env-file=../../.env src/seed.ts"
   },
   "dependencies": {
     "@mdms/shared": "workspace:*",
-    "dotenv": "^16.4.5",
+    "bcrypt": "^6.0.0",
     "drizzle-orm": "^0.45.2",
+    "drizzle-seed": "^0.3.1",
     "pg": "^8.11.5"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/pg": "^8.11.6",
+    "tsx": "^4.23.1",
     "typescript": "^5.7.3"
   }
 }
