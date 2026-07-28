@@ -4,5 +4,6 @@ packages:
 
 allowBuilds:
   '@swc/core': true
+  bcrypt: true
   es5-ext: true
   esbuild: true

@@ -1,8 +1,8 @@
-import { defineConfig } from 'drizzle-kit';
+import { defineConfig, type Config } from 'drizzle-kit';
 import * as dotenv from 'dotenv';
 dotenv.config();
 
-export default defineConfig({
+const config: Config = defineConfig({
   schema: './packages/db/src/schema',
   out: './packages/db/migrations',
   dialect: 'postgresql',
@@ -12,3 +12,5 @@ export default defineConfig({
   verbose: true,
   strict: true,
 });
+
+export default config;

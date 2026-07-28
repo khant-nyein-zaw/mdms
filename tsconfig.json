@@ -23,5 +23,6 @@
       "@mdms/db": ["./packages/db/src"],
       "@mdms/db/*": ["./packages/db/src/*"]
     }
-  }
+  },
+  "exclude": ["node_modules", "dist", "apps/admin-pwa", "apps/public-pwa"]
 }
