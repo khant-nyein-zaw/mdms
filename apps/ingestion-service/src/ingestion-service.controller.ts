@@ -1,12 +1,11 @@
-import { Controller, Get } from '@nestjs/common';
-import { IngestionServiceService } from './ingestion-service.service';
+import { Controller } from '@nestjs/common';
+import { MessagePattern } from '@nestjs/microservices';
+import { INGESTION_PATTERNS } from '@mdms/shared';
 
 @Controller()
 export class IngestionServiceController {
-  constructor(private readonly ingestionServiceService: IngestionServiceService) {}
-
-  @Get()
-  getHello(): string {
-    return this.ingestionServiceService.getHello();
+  @MessagePattern(INGESTION_PATTERNS.PING)
+  ping() {
+    return { ok: true, service: 'ingestion' };
   }
 }

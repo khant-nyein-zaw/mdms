@@ -1,12 +1,11 @@
-import { Controller, Get } from '@nestjs/common';
-import { NotificationServiceService } from './notification-service.service';
+import { Controller } from '@nestjs/common';
+import { MessagePattern } from '@nestjs/microservices';
+import { NOTIFICATION_PATTERNS } from '@mdms/shared';
 
 @Controller()
 export class NotificationServiceController {
-  constructor(private readonly notificationServiceService: NotificationServiceService) {}
-
-  @Get()
-  getHello(): string {
-    return this.notificationServiceService.getHello();
+  @MessagePattern(NOTIFICATION_PATTERNS.PING)
+  ping() {
+    return { ok: true, service: 'notification' };
   }
 }

@@ -1,12 +1,11 @@
-import { Controller, Get } from '@nestjs/common';
-import { DeliveryTrackingServiceService } from './delivery-tracking-service.service';
+import { Controller } from '@nestjs/common';
+import { MessagePattern } from '@nestjs/microservices';
+import { DELIVERY_TRACKING_PATTERNS } from '@mdms/shared';
 
 @Controller()
 export class DeliveryTrackingServiceController {
-  constructor(private readonly deliveryTrackingServiceService: DeliveryTrackingServiceService) {}
-
-  @Get()
-  getHello(): string {
-    return this.deliveryTrackingServiceService.getHello();
+  @MessagePattern(DELIVERY_TRACKING_PATTERNS.PING)
+  ping() {
+    return { ok: true, service: 'delivery-tracking' };
   }
 }
