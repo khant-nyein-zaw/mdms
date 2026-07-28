@@ -18,26 +18,68 @@ pnpm build:packages
 pnpm db:migrate
 ```
 
+## Port / host map
+
+Copy from `.env.example`. Names must match `AppClientsModule` and each worker `main.ts` (use `PUBLIC_TRACKING_*`, not a legacy `TRACKING_*` prefix).
+
+| Process                     | Role               | Default                                                  |
+| --------------------------- | ------------------ | -------------------------------------------------------- |
+| `api-gateway`               | HTTP edge for PWAs | `PORT=3000`                                              |
+| `ingestion-service`         | TCP worker         | `INGESTION_SERVICE_HOST/PORT` → `127.0.0.1:3001`         |
+| `public-tracking-service`   | TCP worker         | `PUBLIC_TRACKING_SERVICE_HOST/PORT` → `127.0.0.1:3002`   |
+| `delivery-tracking-service` | TCP worker         | `DELIVERY_TRACKING_SERVICE_HOST/PORT` → `127.0.0.1:3003` |
+| `notification-service`      | TCP worker         | `NOTIFICATION_SERVICE_HOST/PORT` → `127.0.0.1:3004`      |
+
+- Gateway **clients** dial `*_SERVICE_HOST` (default `127.0.0.1`).
+- Workers **bind** `0.0.0.0` so IPv4 localhost connections succeed.
+
 ## Develop
 
+### Backend (gateway + TCP workers)
+
+Workers must be running before gateway health checks (`/health/*`) succeed.
+
 ```bash
-pnpm dev:api      # http://localhost:3000
+# Option A — one terminal for all TCP workers, another for the gateway
+pnpm dev:workers   # ingestion :3001, public-tracking :3002, delivery-tracking :3003, notification :3004
+pnpm dev:api       # HTTP http://localhost:3000
+
+# Option B — individual processes
+pnpm dev:ingestion
+pnpm dev:public-tracking
+pnpm dev:delivery-tracking
+pnpm dev:notification
+pnpm dev:api
+```
+
+Smoke (with workers up):
+
+```bash
+curl http://localhost:3000/health/ingestion
+curl http://localhost:3000/health/public-tracking
+curl http://localhost:3000/health/delivery-tracking
+curl http://localhost:3000/health/notification
+```
+
+### Frontends
+
+```bash
 pnpm dev:admin    # http://localhost:5173
 pnpm dev:public   # http://localhost:5174
 ```
 
 ## Workspace layout
 
-| Path | Role |
-| --- | --- |
-| `apps/api-gateway` | HTTP edge service |
-| `apps/ingestion-service` | Batch/order ingestion service |
-| `apps/delivery-tracking-service` | Status / barcode tracking service |
-| `apps/notification-service` | SMS/push notifications service |
-| `apps/public-tracking-service` | Public tracking API |
-| `apps/admin-pwa` | Admin React dashboard |
-| `apps/public-pwa` | Rider + customer PWA shell |
-| `packages/shared` | Shared enums/types (`@mdms/shared`) |
-| `packages/db` | Drizzle schema + client (`@mdms/db`) |
+| Path                             | Role                                                 |
+| -------------------------------- | ---------------------------------------------------- |
+| `apps/api-gateway`               | HTTP edge + JWT; TCP client to workers               |
+| `apps/ingestion-service`         | TCP — order ingestion                                |
+| `apps/public-tracking-service`   | TCP — public track lookup                            |
+| `apps/delivery-tracking-service` | TCP — status / barcode tracking                      |
+| `apps/notification-service`      | TCP — SMS/push notifications                         |
+| `apps/admin-pwa`                 | Admin React dashboard                                |
+| `apps/public-pwa`                | Rider + customer PWA shell                           |
+| `packages/shared`                | Shared enums/types/message patterns (`@mdms/shared`) |
+| `packages/db`                    | Drizzle schema + client (`@mdms/db`)                 |
 
 See `REQUIREMENTS.md` for product requirements.

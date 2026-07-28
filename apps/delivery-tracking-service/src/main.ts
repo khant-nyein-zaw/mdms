@@ -1,8 +1,18 @@
 import { NestFactory } from '@nestjs/core';
+import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { DeliveryTrackingServiceModule } from './delivery-tracking-service.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(DeliveryTrackingServiceModule);
-  await app.listen(process.env.PORT ?? 3002);
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
+    DeliveryTrackingServiceModule,
+    {
+      transport: Transport.TCP,
+      options: {
+        host: '0.0.0.0',
+        port: Number(process.env.DELIVERY_TRACKING_SERVICE_PORT ?? 3003),
+      },
+    },
+  );
+  await app.listen();
 }
 bootstrap();
