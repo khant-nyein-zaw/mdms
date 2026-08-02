@@ -5,6 +5,7 @@ import './db-resolve';
 import { ConfigModule } from '@nestjs/config';
 import { HealthModule } from './health/health.module';
 import { AppClientsModule } from './app-clients/app-clients.module';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { AppClientsModule } from './app-clients/app-clients.module';
     }),
     HealthModule,
     AppClientsModule,
+    OrdersModule,
   ],
 })
 export class ApiGatewayModule {}

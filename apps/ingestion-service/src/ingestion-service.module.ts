@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
 import { IngestionServiceController } from './ingestion-service.controller';
-import { IngestionServiceService } from './ingestion-service.service';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
-  imports: [],
+  imports: [OrdersModule],
   controllers: [IngestionServiceController],
-  providers: [IngestionServiceService],
 })
 export class IngestionServiceModule {}
