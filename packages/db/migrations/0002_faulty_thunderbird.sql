@@ -1,0 +1,1 @@
+ALTER TABLE "riders" ADD CONSTRAINT "riders_user_id_unique" UNIQUE("user_id");

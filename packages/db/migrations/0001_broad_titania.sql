@@ -1,0 +1,3 @@
+CREATE TYPE "public"."order_status" AS ENUM('MANIFESTED', 'PENDING_PICKUP', 'NOT_PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED', 'DELIVERY_FAILED');--> statement-breakpoint
+ALTER TABLE "orders" ALTER COLUMN "current_status" SET DATA TYPE "public"."order_status" USING "current_status"::"public"."order_status";--> statement-breakpoint
+ALTER TABLE "orders" ALTER COLUMN "package_details" SET DATA TYPE jsonb USING "package_details"::jsonb;

@@ -3,7 +3,7 @@ import type { Request } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto/login.dto';
 import { JwtAuthGuard } from './jwt-auth-guard';
-import { RolesGuard } from './roles-guard';
+import { RolesGuard } from './roles.guard';
 import { Role } from '@mdms/shared';
 import { Roles } from './roles.decorator';
 
